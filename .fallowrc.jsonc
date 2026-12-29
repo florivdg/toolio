@@ -13,7 +13,7 @@
 
     // Loaded via `@plugin` from src/styles/global.css. Tailwind resolves plugins
     // during the build, so devDependencies is the correct place for it.
-    "@tailwindcss/typography"
+    "@tailwindcss/typography",
   ],
 
   // src/components/ui is vendored shadcn-vue. The barrels intentionally re-export
@@ -21,13 +21,36 @@
   // than dead code — `shadcn-vue add` would restore anything deleted. Scoped to
   // unused-export only, so circular dependencies and complexity in these files are
   // still reported.
-  "ignoreExports": [{ "file": "src/components/ui/*/index.ts", "exports": ["*"] }],
+  "ignoreExports": [
+    { "file": "src/components/ui/*/index.ts", "exports": ["*"] },
+  ],
 
   "ignoreDependencyOverrides": [
-    // CVE-fix overrides pinning purely transitive @peculiar packages, which have
-    // no direct import to point at.
-    { "package": "@peculiar/asn1-rsa", "source": "package.json" },
-    { "package": "@peculiar/asn1-schema", "source": "package.json" },
-    { "package": "@peculiar/asn1-x509", "source": "package.json" }
-  ]
+    // CVE-fix overrides for purely transitive packages, which have no direct
+    // import to point at. Drop each one once its parent ships a fixed range:
+    // svgo (css-select, css-what), drizzle-kit (esbuild), js-beautify (glob),
+    // editorconfig (minimatch), @tailwindcss/typography (postcss-selector-parser).
+    { "package": "css-select", "source": "package.json" },
+    { "package": "css-what", "source": "package.json" },
+    { "package": "esbuild", "source": "package.json" },
+    { "package": "glob", "source": "package.json" },
+    { "package": "minimatch", "source": "package.json" },
+    { "package": "postcss-selector-parser", "source": "package.json" },
+  ],
+
+  // Fallow 4 lowered these to "warn", which no longer fails the audit gate.
+  "rules": {
+    "duplicate-export": "error",
+    "dynamic-segment-name-conflict": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
+    "high-cyclomatic-complexity": "error",
+    "misconfigured-dependency-override": "error",
+    "route-collision": "error",
+    "unresolved-catalog-reference": "error",
+    "unresolved-import": "error",
+    "unused-class-member": "error",
+    "unused-enum-member": "error",
+    "unused-file": "error",
+  },
 }
