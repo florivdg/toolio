@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.9.0
+
+[compare changes](https://github.com/florivdg/toolio/compare/v0.8.0...v0.9.0)
+
+### 🏡 Chore
+
+- **deps:** Alle Abhängigkeiten aktualisiert und sämtliche `bun audit`-Meldungen behoben, darunter Astro 7.5, Better Auth 1.7 und Pinia Colada 2; TypeScript bleibt auf Version 6 ([#70](https://github.com/florivdg/toolio/pull/70))
+
+#### ⚠️ Breaking Changes
+
+- Better Auth 1.7 akzeptiert die Anmeldung mit E-Mail und Passwort nur noch, wenn `account_id` der Nutzer-ID entspricht. Bei Konten, die mit einer früheren Version von `add-user` angelegt wurden, ist das nicht der Fall. Vor dem Update einmalig auf der Datenbank ausführen: `UPDATE account SET account_id = user_id WHERE provider_id = 'credential';`. Das ist auch mit v0.8.0 verträglich.
+
+### ❤️ Contributors
+
+- Florian van der Galiën <hallo@flori.dev>
+
 ## v0.8.0
 
 [compare changes](https://github.com/florivdg/toolio/compare/v0.7.0...v0.8.0)
