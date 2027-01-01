@@ -28,7 +28,7 @@
     "@pinia/colada": "^2.0.4",
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
-    "astro": "7.5.4",
+    "astro": "7.5.8",
     "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
